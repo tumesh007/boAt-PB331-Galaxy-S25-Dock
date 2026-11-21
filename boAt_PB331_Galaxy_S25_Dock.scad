@@ -243,7 +243,7 @@ module pb_pocket_cavity() {
     }
     
     translate([-pocket_w / 2 - lead_in, pocket_h, -pocket_d - lead_in])
-        cube([pocket_w + 2 * lead_in, 20.0, pocket_d + lead_in + 1.5]);
+        cube([pocket_w + 2 * lead_in, pocket_h + 2 * lead_in, pocket_d + lead_in + 1.5]);
 }
 
 module ventilation_cutout() {
@@ -275,12 +275,8 @@ module ventilation_cutout() {
 // Leaves a 100% continuous, solid flat floor across the center for the PB331 base
 module cable_pocket_slot() {
     // Left boAt USB-C charging slot with peaked Gothic roof to eliminate horizontal bridge cantilever
-    hull() {
-        translate([usbc_port_x - cable_slot_w / 2, -shelf_floor - 2.0, -pocket_d + (pocket_d - cable_slot_t) / 2])
-            cube([cable_slot_w, shelf_floor + 2.01, cable_slot_t - 3.0]);
-        translate([usbc_port_x, -shelf_floor - 2.0, -pocket_d + (pocket_d - cable_slot_t) / 2 + cable_slot_t])
-            cube([0.1, shelf_floor + 2.01, 0.1]);
-    }
+    translate([usbc_port_x - cable_slot_w / 2, -shelf_floor - 2.0, -pocket_d + (pocket_d - cable_slot_t) / 2])
+        cube([cable_slot_w, shelf_floor + 2.01, cable_slot_t - 3.0]);
         
     // Angled channel running through pedestal into the base from USB-C port
     hull() {
