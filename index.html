@@ -597,7 +597,8 @@
       cableRadius: 4.5,
 
       // Preview Overlays
-      showGhosts: true
+      showGhosts: true,
+      enableGrip: true
     };
 
     // Preset phone dimensions
@@ -927,7 +928,7 @@
         emissive: 0x0284c7,
         emissiveIntensity: 0.3
       });
-      const chanLen = baseD - 14.0;
+      const chanLen = baseD - 14.0 + 6.0;
       const chanGeo = new THREE.CylinderGeometry(config.cableRadius, config.cableRadius, chanLen, 24, 1, false, 0, Math.PI);
       const chanMesh = new THREE.Mesh(chanGeo, chanMat);
       chanMesh.rotation.x = Math.PI / 2;
@@ -1067,7 +1068,7 @@
       statBoatUnderhang.textContent = `${underhang.toFixed(1)} mm below phone`;
       statCamClearance.textContent = `${camClearance.toFixed(1)} mm air gap`;
       statLedgeY.textContent = `${ledgeY.toFixed(1)} mm above pocket floor`;
-      const baseD = config.isLite ? 98 : 110;
+      const baseD = config.isLite ? 104 : 110;
       statFootprint.textContent = `${config.baseW.toFixed(0)} x ${baseD} x ${(baseD > 100 ? 123 : 119)} mm (${config.isLite ? '~48g' : '~109g'})`;
     }
 
@@ -1123,6 +1124,23 @@ base_w          = ${config.baseW.toFixed(1)};   // Wide stance base width
 base_h          = ${config.baseH.toFixed(1)};    // Base ballast thickness
 base_extra_f    = ${config.baseExtraF.toFixed(1)};    // Front extension
 base_extra_r    = ${config.baseExtraR.toFixed(1)};    // Rear extension
+
+/* [Walls & Structure] */
+wall_rear       = ${config.wallRear.toFixed(1)};    // Backrest wall thickness
+rail_w          = ${config.railW.toFixed(1)};      // Side rail width
+shelf_floor     = ${config.shelfFloor.toFixed(1)};   // Floor thickness
+fillet_r        = 2.0;      // Exterior edge radius
+lead_in         = 1.5;      // 45-degree top entry chamfer
+
+/* [Ventilation Cutouts] */
+vent_w          = 55.0;     // Ventilation zone width
+vent_h          = 82.0;     // Ventilation zone height
+vent_slots      = 7;        // Number of vertical slots
+rib_t           = 2.8;      // Rib width between slots
+
+/* [Friction Grip Retention] */
+enable_grip     = ${config.enableGrip};    // Side retention ribs
+grip_depth      = 0.25;     // Protrusion into pocket (mm per side)
 
 /* [Personalization / Front Nameplate] */
 show_name       = ${config.showName};     // Enable custom nameplate on front of base
